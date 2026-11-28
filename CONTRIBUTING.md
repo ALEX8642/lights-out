@@ -31,8 +31,12 @@ command policy`.
 
 - The policy is enforced in code and denies by default. Nothing the model writes reaches a shell.
 - A scenario's `truth.toml` never reaches the model.
-- No real IP addresses, hostnames, domains or credentials. `scripts/check_sanitised.py` enforces
-  the address part; see its allowlist.
+- No real IP addresses, hostnames, domains or credentials. CI runs `scripts/check_sanitised.py`
+  over every tracked file; it flags addresses outside the fictional lab range and public domains
+  outside `example.*` and `.lan` (see its allowlists). Real hostnames have no recognisable shape,
+  so enable the local hook once per clone with `git config core.hooksPath .githooks`, and list
+  your real hosts, domains and subnets, one per line, in `.sanitise-denylist` at the repository
+  root. That file is gitignored and must never be committed.
 - Write the failing test first.
 - A design choice that someone could reasonably have made differently gets a decision record in
   `docs/adr/`.

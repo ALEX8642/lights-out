@@ -14,3 +14,6 @@ wheels/
 .hypothesis/
 .superpowers/
 run.jsonl
+
+# Real hosts, domains and subnets that must never be committed (read by .githooks/pre-commit)
+.sanitise-denylist
