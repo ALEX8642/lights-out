@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks a commit that contains a real name from the private, gitignored denylist.
+# Enable once per clone: git config core.hooksPath .githooks
+exec python3 "$(git rev-parse --show-toplevel)/scripts/check_denylist.py"

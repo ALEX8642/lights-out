@@ -148,6 +148,7 @@ uv run pytest -q
 uv run ruff check . && uv run ruff format --check .
 uv run mypy src scripts tests
 uv run python scripts/check_sanitised.py
+git config core.hooksPath .githooks  # once per clone, see CONTRIBUTING.md
 ```
 
 How changes are made and reviewed: [CONTRIBUTING.md](CONTRIBUTING.md) and
