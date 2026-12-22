@@ -87,3 +87,10 @@ def test_a_domain_in_a_url_is_flagged(tmp_path: Path) -> None:
 def test_file_names_are_not_domains(tmp_path: Path) -> None:
     (tmp_path / "README.md").write_text("see results.md, run.jsonl, truth.toml and policy.py\n")
     assert find_violations(tmp_path) == []
+
+
+def test_freebsd_sysctl_names_are_not_domains(tmp_path: Path) -> None:
+    (tmp_path / "a.jsonl").write_text(
+        '{"command": "sysctl -n net.dev.vtnet0.0.stats.tx.timeouts net.local.stream.recvspace"}\n'
+    )
+    assert find_violations(tmp_path) == []

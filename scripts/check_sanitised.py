@@ -59,7 +59,8 @@ ALLOWED_DOMAINS = frozenset(
         "conventionalcommits.org",
         "semver.org",
         "keepachangelog.com",
-        "net.local",
+        "net.local",  # FreeBSD sysctl tree, as in net.local.stream.recvspace
+        "net.dev",  # FreeBSD sysctl tree, as in net.dev.vtnet0.0.stats (batch 4 transcripts)
         "drill.de",  # a name a model chose to look up in a recorded transcript
     }
 )
