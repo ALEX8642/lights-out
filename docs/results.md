@@ -11,8 +11,11 @@ reproduce a published verdict with `lights-out score`, check out that commit.
 
 ## Set-up
 
-- **Model:** Qwen3.8-Flash-Next (NVFP4), served by vLLM with tensor parallelism across two NVIDIA
-  GB10 (DGX Spark) nodes. The harness reaches it as an OpenAI-compatible endpoint.
+- **Model:** Qwen3.8-Flash-Next (NVFP4), served by the Atlas engine (container image
+  `atlas-gb10:sha-b9a7eda`) with tensor and expert parallelism across two NVIDIA GB10 (DGX Spark)
+  nodes. The harness reaches it as an OpenAI-compatible endpoint. Every drill on this page ran on
+  that one engine start, which came before the first single drill. Earlier versions of this page
+  said vLLM, which was wrong.
 - **Harness:** `lights-out drill` / `lights-out batch`, `policies/default.toml`, 20-step budget.
 - **Energy:** wall-plug power of both nodes from a smart plug, read from Home Assistant's
   history and integrated over each drill's timestamps (`lights-out energy`). The plug also
