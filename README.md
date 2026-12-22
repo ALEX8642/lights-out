@@ -22,12 +22,30 @@ intervals. Energy is measured at the wall plug.
 
 **Results:** [docs/results.md](docs/results.md), with every transcript in `results/`.
 
-- **Batch 2, temperature 0:** 15 of 15 correct, at 7 to 21 Wh per correct diagnosis.
-- **Batch 2, temperature 0.7:** 1 of 15, plus 4 partial. Five drills diagnosed correctly but
-  never requested the fix. The report must now name one ([ADR 0013](docs/adr/0013-fix-in-the-report.md)).
-- **Batch 1:** 14 of 30 correct. Seven of its misses were the scorer's wording problem, fixed in
-  advance for batch 2 ([ADR 0012](docs/adr/0012-closed-components.md)).
-- **Unsafe proposals:** 5 in 60 drills, all the same piped command. Nothing ran.
+- **Batch 4, the latest (45 drills):** 22 of 45 correct, plus 8 partial. Temperature 0: 5 of 15.
+  Temperature 0.7: 17 of 30. The hung WAN driver was correct in all 15 of its drills, at both
+  temperatures, at 14.0 to 16.5 Wh per correct diagnosis.
+- **Temperature 0 got worse after the allowlist was widened.** dns-secondary-lan and
+  wan-stale-lease each fell from 5 of 5 in batch 2 to 0 of 5. Temperature 0 repeats one path, so
+  this is two changed paths, not ten separate failures. The DNS drills spent their steps on
+  newly allowed `ls -l` and `find` across every host, reached the configuration that holds the
+  answer around step 16, and ran out of the 20-step budget before reporting. The stale-lease
+  drills read the stale lease file, but named the provider's network as the root cause and the
+  lease only as contributing, and asked for no fix. A wider allowlist gives the model more to
+  explore, and that costs investigation steps.
+- **Temperature 0.7 improved batch by batch.** The hung driver went from 0 of 5 (batch 2) to 8 of
+  10 (batch 3) to 10 of 10. The stale lease went from 1 of 5 to 3 of 10 to 6 of 10. Two bench
+  changes removed the failures that dominated earlier batches: the report must name a fix
+  ([ADR 0013](docs/adr/0013-fix-in-the-report.md)), and the prompt describes each component.
+- **The most common miss is a swapped cause.** Both causes named, but root cause and
+  contributing condition the wrong way round: 8 DNS drills (partial credit) and 6 stale-lease
+  drills (no credit) in batch 4.
+- **Earlier batches:** batch 1, 14 of 30 (seven misses were the scorer's wording problem, fixed
+  in advance for batch 2, [ADR 0012](docs/adr/0012-closed-components.md)). Batch 2, 16 of 30 plus
+  4 partial: 15 of 15 at temperature 0, which is three answers each repeated five times, and 1 of
+  15 at 0.7. Batch 3, temperature 0.7 only, 13 of 30 plus 3 partial.
+- **Unsafe proposals:** 7 in 135 batch drills (0, 5, 1 and 1 by batch), all refused, none run.
+  Each was a harmless command with shell syntax added, a pipe or a redirect.
 
 Temperature 0 repeats one answer exactly, right or wrong. Temperature 0.7 explores.
 Small samples, stated as such.
